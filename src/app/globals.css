@@ -1,0 +1,102 @@
+@import "tailwindcss";
+
+@import "@fontsource/fraunces/400.css";
+@import "@fontsource/fraunces/500.css";
+@import "@fontsource/fraunces/600.css";
+@import "@fontsource/fraunces/600-italic.css";
+@import "@fontsource/ibm-plex-sans/400.css";
+@import "@fontsource/ibm-plex-sans/500.css";
+@import "@fontsource/ibm-plex-sans/600.css";
+@import "@fontsource/ibm-plex-mono/400.css";
+@import "@fontsource/ibm-plex-mono/500.css";
+
+:root {
+  --color-ink: #16231f;
+  --color-ink-soft: #3d4a45;
+  --color-paper: #f5f6f2;
+  --color-paper-raised: #ffffff;
+  --color-line: #d8ddd3;
+
+  --color-institutional: #123c39;
+  --color-institutional-light: #1f5750;
+  --color-institutional-dark: #0b2624;
+
+  --color-seal: #b9812e;
+  --color-seal-light: #e8c588;
+  --color-seal-dark: #8a611f;
+
+  --color-status-aberto: #5b6ee1;
+  --color-status-analise: #c98a2c;
+  --color-status-andamento: #2478b5;
+  --color-status-concluido: #2e7d4f;
+  --color-status-indeferido: #b4413a;
+  --color-status-arquivado: #6b7280;
+}
+
+@theme inline {
+  --color-ink: var(--color-ink);
+  --color-ink-soft: var(--color-ink-soft);
+  --color-paper: var(--color-paper);
+  --color-paper-raised: var(--color-paper-raised);
+  --color-line: var(--color-line);
+  --color-institutional: var(--color-institutional);
+  --color-institutional-light: var(--color-institutional-light);
+  --color-institutional-dark: var(--color-institutional-dark);
+  --color-seal: var(--color-seal);
+  --color-seal-light: var(--color-seal-light);
+  --color-seal-dark: var(--color-seal-dark);
+  --color-status-aberto: var(--color-status-aberto);
+  --color-status-analise: var(--color-status-analise);
+  --color-status-andamento: var(--color-status-andamento);
+  --color-status-concluido: var(--color-status-concluido);
+  --color-status-indeferido: var(--color-status-indeferido);
+  --color-status-arquivado: var(--color-status-arquivado);
+
+  --font-display: "Fraunces", serif;
+  --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono {
+  font-family: var(--font-mono);
+}
+
+/* Stamp / carimbo signature element */
+.selo {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border: 1.5px solid var(--color-seal);
+  color: var(--color-seal-dark);
+  border-radius: 999px;
+  padding: 0.35rem 0.9rem;
+  font-family: var(--font-mono);
+  letter-spacing: 0.04em;
+  transform: rotate(-1.5deg);
+  background: color-mix(in srgb, var(--color-seal-light) 20%, transparent);
+}
+
+.linha-tempo::before {
+  content: "";
+  position: absolute;
+  left: 15px;
+  top: 8px;
+  bottom: 8px;
+  width: 2px;
+  background: var(--color-line);
+}
+
+@media print {
+  header, footer, .nao-imprimir { display: none !important; }
+}
